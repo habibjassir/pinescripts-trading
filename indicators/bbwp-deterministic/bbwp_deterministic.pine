@@ -67,20 +67,26 @@ i_showArmedBg   = input.bool(true,         'Highlight Armed Compression Zone',  
 // Functions
 
 // Returns moving average determined by _type.
-f_maType(float _price, int _len, string _type) =>
+f_maType(float _price, simple int _len, simple string _type) =>
+    float _sma  = ta.sma(_price, _len)
+    float _ema  = ta.ema(_price, _len)
+    float _wma  = ta.wma(_price, _len)
+    float _rma  = ta.rma(_price, _len)
+    float _hma  = ta.hma(_price, math.max(2, _len))
+    float _vwma = ta.vwma(_price, _len)
     switch _type
-        'SMA' => ta.sma(_price, _len)
-        'EMA' => ta.ema(_price, _len)
-        'WMA' => ta.wma(_price, _len)
-        'RMA' => ta.rma(_price, _len)
-        'HMA' => ta.hma(_price, _len)
-        => ta.vwma(_price, _len)
+        'SMA' => _sma
+        'EMA' => _ema
+        'WMA' => _wma
+        'RMA' => _rma
+        'HMA' => _len == 1 ? _price : _hma
+        => _vwma
 
 // Returns [bbwp, rawBbw] using native ta.percentrank over valid non-na bars.
 // When _strictLookback is false, the lookback expands across available valid bars (1.._bbwpLen) so
 // monthly and short-history charts plot immediately without na warm-up inflation.
 // Keeping ta.stdev aligns dispersion with standard Bollinger Bands while avoiding non-SMA variance inflation.
-f_bbwp(float _price, int _bbwLen, int _bbwpLen, string _type, bool _strictLookback) =>
+f_bbwp(float _price, simple int _bbwLen, simple int _bbwpLen, simple string _type, simple bool _strictLookback) =>
     float _basis = f_maType(_price, _bbwLen, _type)
     float _dev   = ta.stdev(_price, _bbwLen)
     float _bbw   = _basis != 0.0 ? (4.0 * _dev) / math.abs(_basis) : na
@@ -121,7 +127,8 @@ color c_bbwp   = f_clrSlct(bbwp, i_c_typ_line, i_c_so_line, i_c_typ_sp_line, 0, 
 // Always compute MA1 internally so the deterministic state machine does not break if MA1 plot is hidden.
 float bbwpMA1Val = f_maType(bbwp, i_ma1Len, i_ma1Type)
 float bbwpMA1    = i_ma1On ? bbwpMA1Val : na
-float bbwpMA2    = i_ma2On ? f_maType(bbwp, i_ma2Len, i_ma2Type) : na
+float bbwpMA2Val = f_maType(bbwp, i_ma2Len, i_ma2Type)
+float bbwpMA2    = i_ma2On ? bbwpMA2Val : na
 
 bool isConfirmed = not i_confirmClose or barstate.isconfirmed
 
