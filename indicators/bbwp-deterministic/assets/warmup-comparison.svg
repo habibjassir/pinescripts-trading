@@ -11,7 +11,7 @@
 
   <!-- Shaded warm-up bias zones -->
   <rect x="187.32" y="62" width="393.95" height="146" fill="#FF3B30" fill-opacity="0.14"/>
-  <rect x="56" y="248" width="525.27" height="146" fill="#2962FF" fill-opacity="0.10"/>
+  <rect x="187.32" y="248" width="393.95" height="146" fill="#2962FF" fill-opacity="0.10"/>
 
   <!-- Grid -->
   <line x1="56" y1="62.00" x2="854" y2="62.00" stroke="#434651" stroke-width="1"/>
@@ -52,8 +52,8 @@
   <text x="64" y="78" fill="#E0E3EB" font-size="11.5" font-weight="600">Original BBWP Loop</text>
   <text x="384.29" y="100" text-anchor="middle" fill="#FF6B6B" font-size="10.5" font-weight="600">na warm-up bias (inflated readings)</text>
 
-  <text x="64" y="264" fill="#E0E3EB" font-size="11.5" font-weight="600">BBWP+ Deterministic (ta.percentrank)</text>
-  <text x="318.63" y="326" text-anchor="middle" fill="#82B1FF" font-size="10.5" font-weight="500">Clean na wait until full sample exists</text>
+  <text x="64" y="264" fill="#E0E3EB" font-size="11.5" font-weight="600">BBWP+ Deterministic (Expanding ta.percentrank)</text>
+  <text x="384.29" y="284" text-anchor="middle" fill="#82B1FF" font-size="10.5" font-weight="500">Unbiased expanding lookback (works on 1M / short history)</text>
 
   <!-- Series lines -->
   <line x1="187.32" y1="62.00" x2="197.42" y2="62.00" stroke="#FF2222" stroke-width="2.2" stroke-linecap="round"/>
@@ -122,7 +122,46 @@
 <line x1="823.70" y1="116.75" x2="833.80" y2="116.75" stroke="#80FF00" stroke-width="2.2" stroke-linecap="round"/>
 <line x1="833.80" y1="116.75" x2="843.90" y2="109.45" stroke="#B2FF00" stroke-width="2.2" stroke-linecap="round"/>
 <line x1="843.90" y1="109.45" x2="854.00" y2="109.45" stroke="#B2FF00" stroke-width="2.2" stroke-linecap="round"/>
-  <line x1="581.27" y1="368.45" x2="591.37" y2="375.75" stroke="#00B2FF" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="187.32" y1="248.00" x2="197.42" y2="248.00" stroke="#FF2222" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="197.42" y1="248.00" x2="207.52" y2="345.33" stroke="#00FFAA" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="207.52" y1="345.33" x2="217.62" y2="394.00" stroke="#0066FF" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="217.62" y1="394.00" x2="227.72" y2="394.00" stroke="#0066FF" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="227.72" y1="394.00" x2="237.82" y2="394.00" stroke="#0066FF" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="237.82" y1="394.00" x2="247.92" y2="394.00" stroke="#0066FF" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="247.92" y1="394.00" x2="258.03" y2="357.50" stroke="#00FFFF" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="258.03" y1="357.50" x2="268.13" y2="345.33" stroke="#00FFAA" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="268.13" y1="345.33" x2="278.23" y2="350.20" stroke="#00FFCC" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="278.23" y1="350.20" x2="288.33" y2="380.73" stroke="#009EFF" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="288.33" y1="380.73" x2="298.43" y2="394.00" stroke="#0066FF" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="298.43" y1="394.00" x2="308.53" y2="394.00" stroke="#0066FF" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="308.53" y1="394.00" x2="318.63" y2="394.00" stroke="#0066FF" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="318.63" y1="394.00" x2="328.73" y2="394.00" stroke="#0066FF" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="328.73" y1="394.00" x2="338.84" y2="375.75" stroke="#00B2FF" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="338.84" y1="375.75" x2="348.94" y2="376.82" stroke="#00AEFF" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="348.94" y1="376.82" x2="359.04" y2="361.56" stroke="#00EEFF" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="359.04" y1="361.56" x2="369.14" y2="347.89" stroke="#00FFBC" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="369.14" y1="347.89" x2="379.24" y2="328.30" stroke="#00FF33" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="379.24" y1="328.30" x2="389.34" y2="282.76" stroke="#FFF402" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="389.34" y1="282.76" x2="399.44" y2="281.18" stroke="#FFEB03" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="399.44" y1="281.18" x2="409.54" y2="273.39" stroke="#FFBC0A" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="409.54" y1="273.39" x2="419.65" y2="272.33" stroke="#FFB50B" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="419.65" y1="272.33" x2="429.75" y2="283.04" stroke="#FFF601" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="429.75" y1="283.04" x2="439.85" y2="298.54" stroke="#9DFF00" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="439.85" y1="298.54" x2="449.95" y2="312.89" stroke="#39FF00" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="449.95" y1="312.89" x2="460.05" y2="310.57" stroke="#49FF00" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="460.05" y1="310.57" x2="470.15" y2="293.31" stroke="#C1FF00" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="470.15" y1="293.31" x2="480.25" y2="277.20" stroke="#FFD307" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="480.25" y1="277.20" x2="490.35" y2="266.84" stroke="#FF9410" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="490.35" y1="266.84" x2="500.46" y2="261.69" stroke="#FF7515" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="500.46" y1="261.69" x2="510.56" y2="278.97" stroke="#FFDE05" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="510.56" y1="278.97" x2="520.66" y2="303.82" stroke="#78FF00" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="520.66" y1="303.82" x2="530.76" y2="331.43" stroke="#00FF49" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="530.76" y1="331.43" x2="540.86" y2="361.56" stroke="#00EEFF" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="540.86" y1="361.56" x2="550.96" y2="370.32" stroke="#00C9FF" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="550.96" y1="370.32" x2="561.06" y2="370.95" stroke="#00C7FF" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="561.06" y1="370.95" x2="571.16" y2="367.79" stroke="#00D4FF" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="571.16" y1="367.79" x2="581.27" y2="368.45" stroke="#00D1FF" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="581.27" y1="368.45" x2="591.37" y2="375.75" stroke="#00B2FF" stroke-width="2.2" stroke-linecap="round"/>
 <line x1="591.37" y1="375.75" x2="601.47" y2="375.75" stroke="#00B2FF" stroke-width="2.2" stroke-linecap="round"/>
 <line x1="601.47" y1="375.75" x2="611.57" y2="364.80" stroke="#00E0FF" stroke-width="2.2" stroke-linecap="round"/>
 <line x1="611.57" y1="364.80" x2="621.67" y2="342.90" stroke="#00FF99" stroke-width="2.2" stroke-linecap="round"/>

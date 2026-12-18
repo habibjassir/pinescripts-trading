@@ -10,7 +10,7 @@ Standard BBWP ranks current Bollinger Band Width against its historical lookback
 
 ## What's New vs. Original BBWP
 
-- **Warm-Up & Buffer Fix (`ta.percentrank`):** Replaces the manual percentile loop with Pine Script's built-in `ta.percentrank()`. In the original loop, `na` values during the initial `Length + Lookback` bars evaluated as `<=` current BBW and artificially inflated early percentiles. Native `ta.percentrank()` outputs `na` until a complete lookback window exists, runs faster, and removes the fixed `max_bars_back = 1000` limit (lookback supported up to `5000` bars).
+- **Warm-Up, Short-History & Buffer Fix (`ta.percentrank`):** Replaces the manual percentile loop with Pine Script's built-in `ta.percentrank()`. In the original loop, `na` values during the initial `Length + Lookback` bars evaluated as `<=` current BBW and artificially inflated early percentiles. By default (`Require Full Lookback Window = false`), `BBWP+` expands the lookback across available valid non-`na` bars (`1..Lookback`) so **Monthly (`1M`), Weekly (`1W`), and newly listed charts plot immediately with zero `na` bias** (requiring 252+ monthly bars would leave most assets blank). Enabling `Require Full Lookback Window` waits for a complete sample before plotting. Supports lookbacks up to `5000` bars with `max_bars_back = 5000`.
 - **BandWidth Delta Anti-Drop-Off Filter:** Rolling percentiles can rise solely because an extreme volatility bar aged out of the lookback window—even when current volatility is flat or shrinking. Enabling the *BandWidth Delta* filter requires raw BandWidth to actually expand (`bbw > bbw[1]`) to confirm an expansion trigger, and contract (`bbw < bbw[1]`) to confirm cooling from an extreme high.
 - **Deterministic 4-State Machine:** Tracks explicit volatility regimes (`STATE_NEUTRAL`, `STATE_COMPRESSED`, `STATE_EXPANDING`, `STATE_EXHAUSTED`) to prevent repeated triggers while volatility climbs out of low readings and to cleanly re-arm if an expansion fails and falls back into compression.
 - **Bar-Close Confirmation:** Optional `barstate.isconfirmed` gating on state transitions, extreme columns, and alerts so live behavior matches historical bars without intrabar repainting.
@@ -21,9 +21,9 @@ Standard BBWP ranks current Bollinger Band Width against its historical lookback
 
 > Note: Both charts below use **simulated data** generated to illustrate the exact mathematical behavior of `bbwp_deterministic.pine` under controlled conditions.
 
-### 1. Warm-Up Bias Elimination (`ta.percentrank`)
+### 1. Warm-Up Bias Elimination & Short-History Support (`ta.percentrank`)
 
-On newly listed symbols or early chart history, the original manual loop treats missing `na` bars inside the lookback window as `<=` the current reading, inflating early percentiles. `BBWP+` outputs `na` until a full lookback sample exists and matches identically afterward.
+On newly listed symbols or high timeframes such as Monthly (`1M`), the original manual loop treats missing `na` bars inside the lookback window as `<=` the current reading, inflating early percentiles. By default, `BBWP+` ranks only across available valid non-`na` bars (expanding lookback `1..Lookback`), eliminating `na` bias while remaining usable on charts with fewer than `Length + Lookback` bars. Both curves match identically once the full lookback window completes. Enable `Require Full Lookback Window` to output `na` until the full window exists.
 
 ![Warm-Up Comparison: Original Loop vs. BBWP+](./assets/warmup-comparison.svg)
 
@@ -46,17 +46,18 @@ Standard deviation remains computed via `ta.stdev()` across all selectable basis
 
 > **Important:** Like John Bollinger's *BandWidth*, `BBWP+` measures **volatility cycles—not price direction**. An expansion signal indicates that volatility is expanding out of compression, not whether price will move up or down. Always pair it with price structure, band breakouts, volume, or an independent directional indicator.
 
-## Deterministic Signals Inputs
+## Key Inputs
 
-| Input | Default | Range | Purpose |
-| --- | --- | --- | --- |
-| `Show State Signals` | `true` | bool | Toggles the armed compression background and expansion/cooling markers |
-| `Confirm Signals on Bar Close` | `true` | bool | Restricts state updates, markers, and extreme alert columns to confirmed bar closes |
-| `BandWidth Delta Filter (Anti-Drop-Off)` | `true` | bool | Requires raw BandWidth expansion/contraction to validate state transitions |
-| `Compression Arm Level` | `10` | `0–50` | Percentile threshold that arms the compression state |
-| `Min Bars in Compression` | `1` | `1–50` | Consecutive confirmed bars required at or below the arm level |
-| `Max Bars Armed After Leaving Zone` | `20` | `1–252` | Disarms a stale compression if no expansion triggers within this window |
-| `Highlight Armed Compression Zone` | `true` | bool | Toggles the subtle blue background tint while armed |
+| Input | Group | Default | Range | Purpose |
+| --- | --- | --- | --- | --- |
+| `Require Full Lookback Window` | `BBWP Properties` | `false` | bool | When `false`, uses an unbiased expanding `ta.percentrank()` lookback so Monthly/Weekly and short-history charts plot immediately. When `true`, waits until the full `Lookback` window exists |
+| `Show State Signals` | `Deterministic Signals` | `true` | bool | Toggles the armed compression background and expansion/cooling markers |
+| `Confirm Signals on Bar Close` | `Deterministic Signals` | `true` | bool | Restricts state updates, markers, and extreme alert columns to confirmed bar closes |
+| `BandWidth Delta Filter (Anti-Drop-Off)` | `Deterministic Signals` | `true` | bool | Requires raw BandWidth expansion/contraction to validate state transitions |
+| `Compression Arm Level` | `Deterministic Signals` | `10` | `0–50` | Percentile threshold that arms the compression state |
+| `Min Bars in Compression` | `Deterministic Signals` | `1` | `1–50` | Consecutive confirmed bars required at or below the arm level |
+| `Max Bars Armed After Leaving Zone` | `Deterministic Signals` | `20` | `1–252` | Disarms a stale compression if no expansion triggers within this window |
+| `Highlight Armed Compression Zone` | `Deterministic Signals` | `true` | bool | Toggles the subtle blue background tint while armed |
 
 ## Included Alerts
 
