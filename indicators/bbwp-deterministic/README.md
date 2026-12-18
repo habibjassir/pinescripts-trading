@@ -1,6 +1,6 @@
 # BBWP+ — Bollinger Band Width Percentile (Deterministic)
 
-Source: [`bbwp_deterministic.pine`](./bbwp_deterministic.pine) • Pine Script v5 • License: MPL-2.0
+Source: [`bbwp_deterministic.pine`](./bbwp_deterministic.pine) • Pine Script v6 • License: MPL-2.0
 
 ## Overview
 

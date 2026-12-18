@@ -1,5 +1,5 @@
 //
-// @version=5
+//@version=6
 //
 // This source code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/
 // @author   = The_Caretaker
@@ -14,14 +14,14 @@ indicator('Bollinger Band Width Percentile (Deterministic)', 'BBWP+', overlay = 
 ///////////////////////////////////////////////////////////////////////////////
 // Constants & State Codes
 
-var string s_HMMML = 'High - Mid Hi - Mid - Mid Low - Low'
-var string s_HML   = 'High - Mid - Low'
-var string s_HL    = 'High - Low'
+const string s_HMMML = 'High - Mid Hi - Mid - Mid Low - Low'
+const string s_HML   = 'High - Mid - Low'
+const string s_HL    = 'High - Low'
 
-var int STATE_NEUTRAL    = 0
-var int STATE_COMPRESSED = 1
-var int STATE_EXPANDING  = 2
-var int STATE_EXHAUSTED  = 3
+const int STATE_NEUTRAL    = 0
+const int STATE_COMPRESSED = 1
+const int STATE_EXPANDING  = 2
+const int STATE_EXHAUSTED  = 3
 
 ///////////////////////////////////////////////////////////////////////////////
 // Inputs
@@ -119,7 +119,8 @@ f_clrSlct(float _val, string _type, color _solid, string _grad, float _lowV, flo
 ///////////////////////////////////////////////////////////////////////////////
 // Calculations
 
-[bbwp, bbw]   = f_bbwp(i_priceSrc, i_bbwpLen, i_bbwpLkbk, i_basisType, i_strictLookback)
+[bbwp, bbw]    = f_bbwp(i_priceSrc, i_bbwpLen, i_bbwpLkbk, i_basisType, i_strictLookback)
+float bbwpPrev = bbwp[1]
 float bbwDelta = bbw - bbw[1]
 
 color c_bbwp   = f_clrSlct(bbwp, i_c_typ_line, i_c_so_line, i_c_typ_sp_line, 0, 25, 50, 75, 100, i_c_sp_lo_line, i_c_sp_mlo_line, i_c_sp_mid_line, i_c_sp_mhi_line, i_c_sp_hi_line)
@@ -160,7 +161,7 @@ if isConfirmed and not na(bbwp) and not na(bbwpMA1Val)
             state := STATE_EXHAUSTED
     else if state == STATE_COMPRESSED
         bool deltaUpOk = not i_useDeltaFilter or (not na(bbwDelta) and bbwDelta > 0.0)
-        if not na(bbwp[1]) and bbwp > bbwpMA1Val and bbwp > bbwp[1] and deltaUpOk
+        if not na(bbwpPrev) and bbwp > bbwpMA1Val and bbwp > bbwpPrev and deltaUpOk
             sigExpansion := true
             state := bbwp >= i_upperLevel ? STATE_EXHAUSTED : STATE_EXPANDING
         else if bbwp > 50.0 or barsSinceLow > i_armWindow
@@ -172,7 +173,7 @@ if isConfirmed and not na(bbwp) and not na(bbwpMA1Val)
             state := lowStreak >= i_armMinBars ? STATE_COMPRESSED : STATE_NEUTRAL
     else if state == STATE_EXHAUSTED
         bool deltaDownOk = not i_useDeltaFilter or (not na(bbwDelta) and bbwDelta < 0.0)
-        if not na(bbwp[1]) and bbwp < bbwpMA1Val and bbwp < bbwp[1] and deltaDownOk
+        if not na(bbwpPrev) and bbwp < bbwpMA1Val and bbwp < bbwpPrev and deltaDownOk
             sigCooling := true
             state := lowStreak >= i_armMinBars ? STATE_COMPRESSED : STATE_NEUTRAL
         else if bbwp < 50.0

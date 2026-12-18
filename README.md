@@ -6,7 +6,7 @@ Open-source collection of TradingView Pine Script indicators created or enhanced
 
 | Indicator | Pine Version | Purpose | Script | License |
 | --- | --- | --- | --- | --- |
-| [BBWP+ (Deterministic)](./indicators/bbwp-deterministic/README.md) | Pine Script v5 | Volatility cycle percentile with 4-state machine, BandWidth Delta anti-drop-off filter, bar-close confirmation, and native alerts | [`bbwp_deterministic.pine`](./indicators/bbwp-deterministic/bbwp_deterministic.pine) | MPL-2.0 |
+| [BBWP+ (Deterministic)](./indicators/bbwp-deterministic/README.md) | Pine Script v6 | Volatility cycle percentile with 4-state machine, BandWidth Delta anti-drop-off filter, bar-close confirmation, and native alerts | [`bbwp_deterministic.pine`](./indicators/bbwp-deterministic/bbwp_deterministic.pine) | MPL-2.0 |
 
 ## How to Use in TradingView
 
