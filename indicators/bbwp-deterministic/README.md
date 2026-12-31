@@ -17,7 +17,29 @@ Standard BBWP ranks current Bollinger Band Width against its historical lookback
 - **Input Bounds & Internal MA Calculation:** Allows setting `Extreme Low` down to `0%` (pure lookback minimum), caps `Extreme High` at `100%`, and keeps `MA 1` computed internally so toggling off the `MA 1` plot does not disable state transitions.
 - **Native Alerts:** Adds 5 `alertcondition()` hooks for automation and watchlists.
 
-## Visual Comparisons
+## Real Chart Examples (TradingView — BTC/USD 4H)
+
+Real TradingView captures illustrating armed compression, mid-zone filtering, non-directional expansion triggers, and exhaustion cooling in live market structure.
+
+### 1. Armed Compression → Expansion Confirmed (Both Directions)
+
+Two armed compression zones (subtle blue background) trigger green `▲` **Expansion Confirmed** markers at `0%`. The first compression (Dec 26–27) fires inside extreme low (`1.98%` blue column) and precedes a sharp **downward** drop from ~\$50,200 to ~\$47,800; when the curve briefly dips back below `MA 1` while still compressed, it cleanly re-arms and fires a second trigger as the move unfolds. The second compression (Dec 29–30) precedes a sharp **upward** breakout above \$50,800. Notice how mid-zone `MA 1` crossovers on the left (Dec 20–26) produce no markers.
+
+![Compression to Expansion (Both Directions)](./assets/real-compression-expansion.jpg)
+
+### 2. Mid-Zone `MA 1` Crossovers Filtered Out
+
+Across roughly three weeks of choppy price action (days 6–26), `BBWP` crosses `MA 1` repeatedly between ~`18%` and ~`85%` with **zero** false triangle signals. Markers appear only after volatility genuinely compresses below the arm level on day 27.
+
+![Mid-Zone MA 1 Crossovers Filtered Out](./assets/real-midzone-filtering.jpg)
+
+### 3. Extreme High & Exhaustion Cooling
+
+On day 17, an armed compression triggers a green `▲` expansion ahead of a large move. When `BBWP+` reaches `Extreme High` (`>= 98%`, red vertical columns) on days 20–21 and again during the selloff on Dec 3–5, red `▼` **Exhaustion Cooling** markers print at `100%` as peak volatility begins to roll over below `MA 1` while raw BandWidth contracts.
+
+![Extreme High and Exhaustion Cooling](./assets/real-extreme-high-cooling.jpg)
+
+## Technical Diagrams (Simulated Data)
 
 > Note: Both charts below use **simulated data** generated to illustrate the exact mathematical behavior of `bbwp_deterministic.pine` under controlled conditions.
 
@@ -39,12 +61,16 @@ Standard deviation remains computed via `ta.stdev()` across all selectable basis
 
 ## How to Interpret
 
-- **Armed Compression (subtle blue background):** `BBWP` has stayed at or below the *Compression Arm Level* for at least the configured minimum bars. Volatility is coiled and being monitored for expansion.
-- **Expansion Confirmed (green triangle at `0%`):** From an armed compression state, `BBWP` turns up above `MA 1` (`bbwp > bbwp[1]` and `bbwp > MA 1`) while raw BandWidth is expanding (`bbw > bbw[1]` when the Delta filter is enabled).
-- **Exhaustion Cooling (red triangle at `100%`):** After reaching *Extreme High*, `BBWP` rolls over below `MA 1` (`bbwp < bbwp[1]` and `bbwp < MA 1`) while raw BandWidth is contracting (`bbw < bbw[1]` when the Delta filter is enabled).
-- **Extreme Low / High Columns:** Preserved from the original BBWP to highlight extreme compression and expansion levels.
+- **Subtle Blue Background (`STATE_COMPRESSED` — Armed Compression):** `BBWP` dropped at or below the *Compression Arm Level* (`10%` default) for at least `Min Bars in Compression` and remains armed while `BBWP <= 50%` and within `Max Bars Armed After Leaving Zone` (`20` bars default). Volatility is coiled and monitored for expansion.
+- **Green Upward Triangle (`▲` at `0%` — Expansion Confirmed):** Does **not** fire on every `MA 1` crossover. All **4 conditions** must hold on a confirmed bar close:
+  1. Indicator is in **Armed Compression** (blue background).
+  2. `BBWP` turns upward and closes above `MA 1` (`bbwp > bbwp[1]` and `bbwp > MA 1`).
+  3. Raw BandWidth is genuinely expanding (`bbwDelta > 0` when the *BandWidth Delta* filter is enabled).
+  4. **One trigger per cycle:** once triggered, state transitions to `STATE_EXPANDING` and will not fire again while rising; to trigger again, volatility must fall back below `MA 1` and compress back below the arm level (re-arming).
+- **Red Downward Triangle (`▼` at `100%` — Exhaustion Cooling):** Fires only after `BBWP` reaches *Extreme High* (`>= 98%` default) and rolls over below `MA 1` (`bbwp < bbwp[1]` and `bbwp < MA 1`) while raw BandWidth is contracting (`bbwDelta < 0` when the *BandWidth Delta* filter is enabled).
+- **Extreme Low / High Columns:** Preserved from the original BBWP to highlight extreme compression (blue column) and expansion (red column) levels.
 
-> **Important:** Like John Bollinger's *BandWidth*, `BBWP+` measures **volatility cycles—not price direction**. An expansion signal indicates that volatility is expanding out of compression, not whether price will move up or down. Always pair it with price structure, band breakouts, volume, or an independent directional indicator.
+> **Important:** Neither triangle is a buy/sell directional signal. Like John Bollinger's *BandWidth*, `BBWP+` measures **volatility cycles—not price direction**. A green `▲` triangle warns that volatility is waking up (the move can break up or down), and a red `▼` triangle warns that peak volatility is cooling into a pause or consolidation. Always pair it with price structure, band breakouts, volume, or an independent directional indicator.
 
 ## Key Inputs
 
